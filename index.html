@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal profile card for Darshan H M, Software Engineer." />
+  <title>Darshan H M | Software Engineer</title>
+  <script>
+    (() => {
+      const savedTheme = localStorage.getItem('profile-theme');
+      const deviceTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = savedTheme || deviceTheme;
+    })();
+  </script>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #68738a;
+      --paper: rgba(255, 255, 255, 0.84);
+      --line: rgba(23, 32, 51, 0.09);
+      --accent: #625bf6;
+      --accent-deep: #4942d4;
+      --page: #edf1fb;
+      --orb-one: #c7d7ff;
+      --orb-two: #dbc8ff;
+      --card-border: rgba(255, 255, 255, 0.85);
+      --skill-ink: #34405a;
+      --skill-paper: rgba(255, 255, 255, 0.62);
+      --avatar-border: rgba(255, 255, 255, 0.8);
+      --button-ink: #ffffff;
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      --ink: #f2f4ff;
+      --muted: #b8c0d7;
+      --paper: rgba(27, 34, 55, 0.88);
+      --line: rgba(226, 232, 255, 0.14);
+      --accent: #a9a4ff;
+      --accent-deep: #c1beff;
+      --page: #101526;
+      --orb-one: #273573;
+      --orb-two: #512c72;
+      --card-border: rgba(214, 219, 255, 0.15);
+      --skill-ink: #e6e9fa;
+      --skill-paper: rgba(255, 255, 255, 0.08);
+      --avatar-border: rgba(255, 255, 255, 0.18);
+      --button-ink: #15192b;
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--page);
+      transition: background 220ms ease, color 220ms ease;
+    }
+
+    body::before,
+    body::after {
+      position: fixed;
+      z-index: -1;
+      width: 38rem;
+      height: 38rem;
+      border-radius: 50%;
+      content: "";
+      filter: blur(4px);
+    }
+
+    body::before { top: -21rem; left: -13rem; background: var(--orb-one); }
+    body::after { right: -16rem; bottom: -24rem; background: var(--orb-two); }
+
+    .card {
+      width: min(100%, 420px);
+      position: relative;
+      padding: clamp(28px, 7vw, 42px);
+      text-align: center;
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      background: var(--paper);
+      box-shadow: 0 24px 60px rgba(60, 72, 115, 0.18);
+      backdrop-filter: blur(16px);
+      animation: arrive 550ms cubic-bezier(.2, .85, .35, 1) both;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      overflow: hidden;
+      margin: 0 auto 22px;
+      border: 5px solid var(--avatar-border);
+      border-radius: 50%;
+      box-shadow: 0 12px 25px rgba(83, 75, 213, 0.3);
+    }
+
+    .avatar img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 22%; }
+
+    h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 2rem); letter-spacing: -0.05em; }
+    .role { margin: 8px 0 26px; color: var(--accent); font-size: 0.98rem; font-weight: 700; }
+    .intro { margin: 0 auto 26px; max-width: 31ch; color: var(--muted); line-height: 1.65; }
+
+    .skills { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin: 0 0 28px; padding: 0; list-style: none; }
+    .skill-button { padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; color: var(--skill-ink); font: inherit; font-size: 0.86rem; font-weight: 650; cursor: pointer; background: var(--skill-paper); transition: transform 180ms ease, background 180ms ease; }
+    .skill-button:hover { transform: translateY(-2px); background: var(--line); }
+    .skill-button:focus-visible { outline: 3px solid rgba(98, 91, 246, 0.45); outline-offset: 3px; }
+
+    .theme-toggle {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--ink);
+      cursor: pointer;
+      background: var(--skill-paper);
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .theme-toggle:hover { transform: rotate(15deg) scale(1.05); }
+    .theme-toggle:focus-visible { outline: 3px solid rgba(98, 91, 246, 0.45); outline-offset: 3px; }
+    .theme-toggle svg { width: 19px; height: 19px; fill: currentColor; }
+    .theme-toggle .moon { display: none; }
+    :root[data-theme="dark"] .theme-toggle .sun { display: none; }
+    :root[data-theme="dark"] .theme-toggle .moon { display: block; }
+
+    .connect {
+      width: 100%;
+      min-height: 48px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 14px;
+      color: var(--button-ink);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--accent);
+      box-shadow: 0 9px 18px rgba(98, 91, 246, 0.25);
+      text-decoration: none;
+      transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+    }
+
+    .connect:hover { background: var(--accent-deep); transform: translateY(-2px); box-shadow: 0 12px 22px rgba(98, 91, 246, 0.32); }
+    .connect:focus-visible { outline: 3px solid rgba(98, 91, 246, 0.35); outline-offset: 3px; }
+    .connect:active { transform: translateY(0); }
+
+    .actions { display: grid; gap: 10px; }
+
+    .copy-profile {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--skill-paper);
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .copy-profile:hover { transform: translateY(-2px); background: var(--line); }
+    .copy-profile:focus-visible { outline: 3px solid rgba(98, 91, 246, 0.45); outline-offset: 3px; }
+    .copy-profile:active { transform: translateY(0); }
+
+    .copy-status {
+      min-height: 1.5em;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .copy-status[data-state="success"] { color: var(--accent); font-weight: 700; }
+    .copy-status[data-state="error"] { color: #b42318; font-weight: 700; }
+    :root[data-theme="dark"] .copy-status[data-state="error"] { color: #ffaaa4; }
+
+    .project-dialog {
+      width: min(calc(100% - 32px), 460px);
+      max-height: min(620px, calc(100vh - 32px));
+      padding: clamp(24px, 6vw, 34px);
+      overflow: auto;
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      color: var(--ink);
+      background: var(--paper);
+      box-shadow: 0 24px 60px rgba(11, 17, 39, 0.35);
+    }
+
+    .project-dialog::backdrop { background: rgba(10, 15, 32, 0.58); backdrop-filter: blur(3px); }
+    .dialog-close { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); font-size: 1.45rem; line-height: 1; cursor: pointer; background: var(--skill-paper); }
+    .dialog-close:focus-visible, .dialog-contact:focus-visible { outline: 3px solid rgba(98, 91, 246, 0.45); outline-offset: 3px; }
+    .project-kicker { margin: 0 48px 8px 0; color: var(--accent); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+    .project-dialog h2 { margin: 0; font-size: clamp(1.35rem, 5vw, 1.7rem); letter-spacing: -0.04em; }
+    .project-dialog p:not(.project-kicker) { margin: 14px 0 0; color: var(--muted); line-height: 1.6; }
+    .project-highlights { display: grid; gap: 9px; margin: 20px 0 24px; padding-left: 20px; color: var(--skill-ink); line-height: 1.5; }
+    .dialog-contact { display: inline-grid; min-height: 44px; place-items: center; padding: 0 17px; border-radius: 12px; color: var(--button-ink); font-weight: 750; background: var(--accent); text-decoration: none; }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 360px) {
+      body { padding: 16px; }
+      .card { padding: 28px 22px; }
+      .theme-toggle { top: 12px; right: 12px; }
+    }
+
+    @keyframes arrive { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="card" aria-labelledby="name">
+    <button class="theme-toggle" type="button" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a1 1 0 0 0 1-1V1a1 1 0 1 0-2 0v2a1 1 0 0 0 1 1Zm0 16a1 1 0 0 0-1 1v2a1 1 0 1 0 2 0v-2a1 1 0 0 0-1-1ZM4 12a1 1 0 0 0-1-1H1a1 1 0 1 0 0 2h2a1 1 0 0 0 1-1Zm19 0a1 1 0 0 0-1-1h-2a1 1 0 1 0 0 2h2a1 1 0 0 0 1-1ZM6.34 7.76a1 1 0 0 0 1.42-1.42L6.35 4.93a1 1 0 1 0-1.42 1.42l1.41 1.41Zm11.32 11.31a1 1 0 1 0-1.42 1.42l1.41 1.41a1 1 0 0 0 1.42-1.42l-1.41-1.42ZM17.66 4.93l-1.41 1.41a1 1 0 1 0 1.42 1.42l1.41-1.41a1 1 0 1 0-1.42-1.42ZM6.34 16.24l-1.41 1.41a1 1 0 1 0 1.42 1.42l1.41-1.41a1 1 0 0 0-1.42-1.42ZM12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12Zm0 10a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.74 15.33A8.34 8.34 0 0 1 8.67 3.26 8.34 8.34 0 1 0 20.74 15.33Z"/></svg>
+    </button>
+    <div class="avatar"><img src="darshan.jpeg" alt="Portrait of Darshan H M" /></div>
+    <h1 id="name">Darshan H M</h1>
+    <p class="role">Software Engineer</p>
+    <p class="intro">Building thoughtful, reliable experiences with clean code and a curious mind.</p>
+    <ul class="skills" aria-label="Technical skills">
+      <li><button class="skill-button" type="button" data-project="python">Python</button></li>
+      <li><button class="skill-button" type="button" data-project="javascript">JavaScript</button></li>
+      <li><button class="skill-button" type="button" data-project="sql">SQL</button></li>
+    </ul>
+    <div class="actions">
+      <a class="connect" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=darshan2510204%40gmail.com&amp;su=Let%27s%20connect%20with%20Darshan%20H%20M" target="_blank" rel="noopener">Let’s connect<span class="sr-only"> by email</span></a>
+      <button class="copy-profile" type="button" id="copyProfileButton">Copy profile</button>
+    </div>
+    <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+  </main>
+
+  <dialog class="project-dialog" id="projectDialog" aria-labelledby="projectTitle">
+    <button class="dialog-close" type="button" id="dialogClose" aria-label="Close project details">&times;</button>
+    <p class="project-kicker" id="projectKicker"></p>
+    <h2 id="projectTitle"></h2>
+    <p id="projectDescription"></p>
+    <ul class="project-highlights" id="projectHighlights"></ul>
+    <a class="dialog-contact" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=darshan2510204%40gmail.com&amp;su=Let%27s%20connect%20with%20Darshan%20H%20M" target="_blank" rel="noopener">Discuss this work</a>
+  </dialog>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const copyProfileButton = document.getElementById('copyProfileButton');
+    const copyStatus = document.getElementById('copyStatus');
+    const projectDialog = document.getElementById('projectDialog');
+    const dialogClose = document.getElementById('dialogClose');
+    const projectKicker = document.getElementById('projectKicker');
+    const projectTitle = document.getElementById('projectTitle');
+    const projectDescription = document.getElementById('projectDescription');
+    const projectHighlights = document.getElementById('projectHighlights');
+    const profileText = 'Darshan H M\nSoftware Engineer\nskills: Python, JavaScript, SQL\n+917676699272\ndarshan2510204@gmail.com';
+    let statusTimeout;
+
+    function updateThemeToggle() {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+      themeToggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+    }
+
+    updateThemeToggle();
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = nextTheme;
+      localStorage.setItem('profile-theme', nextTheme);
+      updateThemeToggle();
+    });
+
+    const projects = {
+      python: {
+        kicker: 'Python project',
+        title: 'Smart Farming: Crop Recommendation',
+        description: 'A machine-learning crop recommendation system that uses agricultural data to suggest suitable crops.',
+        highlights: ['Built and evaluated predictive models for data-driven farming decisions.', 'Applied Python and machine-learning concepts to an agricultural use case.']
+      },
+      javascript: {
+        kicker: 'JavaScript work',
+        title: 'Responsive Web Applications',
+        description: 'A collection of responsive web experiences developed during a full-stack web development internship at Prola Tech.',
+        highlights: ['Built responsive interfaces with HTML, CSS and JavaScript.', 'Contributed to website design and development workflows using Visual Studio.']
+      },
+      sql: {
+        kicker: 'SQL work',
+        title: 'Data-Driven Web Development',
+        description: 'Database-focused web development work completed during the Prola Tech full-stack web development internship.',
+        highlights: ['Worked with SQL alongside website design and development tasks.', 'Applied structured data skills within responsive web application development.']
+      }
+    };
+
+    function openProject(projectKey) {
+      const project = projects[projectKey];
+      projectKicker.textContent = project.kicker;
+      projectTitle.textContent = project.title;
+      projectDescription.textContent = project.description;
+      projectHighlights.replaceChildren(...project.highlights.map((highlight) => {
+        const item = document.createElement('li');
+        item.textContent = highlight;
+        return item;
+      }));
+      projectDialog.showModal();
+    }
+
+    document.querySelectorAll('.skill-button').forEach((button) => {
+      button.addEventListener('click', () => openProject(button.dataset.project));
+    });
+
+    dialogClose.addEventListener('click', () => projectDialog.close());
+    projectDialog.addEventListener('click', (event) => {
+      if (event.target === projectDialog) projectDialog.close();
+    });
+
+    function showCopyStatus(message, state) {
+      window.clearTimeout(statusTimeout);
+      copyStatus.textContent = message;
+      copyStatus.dataset.state = state;
+      statusTimeout = window.setTimeout(() => {
+        copyStatus.textContent = '';
+        copyStatus.removeAttribute('data-state');
+      }, 3500);
+    }
+
+    copyProfileButton.addEventListener('click', async () => {
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
+        await navigator.clipboard.writeText(profileText);
+        showCopyStatus('Profile copied to your clipboard.', 'success');
+      } catch (error) {
+        showCopyStatus('Couldn’t access your clipboard. Please copy the profile details manually.', 'error');
+      }
+    });
+  </script>
+</body>
+</html>
